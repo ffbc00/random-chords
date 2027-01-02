@@ -33,6 +33,9 @@ export function applyVisibility(): void {
   byId('tabChords').classList.toggle('active', isChord);
   byId('tabScales').classList.toggle('active', !isChord);
 
+  all('#chordModeSeg .seg-btn')
+    .forEach(b => b.classList.toggle('on', b.dataset.m === S.chordMode));
+
   renderKeyBadge();
 }
 
@@ -52,8 +55,6 @@ all('#chordModeSeg .seg-btn').forEach(btn => {
     const m = btn.dataset.m as typeof S.chordMode;
     if (S.chordMode === m) return;
     S.chordMode = m;
-    all('#chordModeSeg .seg-btn')
-      .forEach(b => b.classList.toggle('on', b === btn));
     applyVisibility();
     resetDisplay();
   });

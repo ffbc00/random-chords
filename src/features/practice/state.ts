@@ -1,19 +1,11 @@
 import type { Drawn, PoolItem } from '../../engine/items';
-import type { LevelTarget } from '../../engine/levels';
+import { loadSettings, type SavedSettings } from '../../storage/settings';
 import { CATEGORIES } from '../../theory/chords';
 import { KEY_GROUPS, KEY_TABLES, type KeyGroupId, type Quality } from '../../theory/keys';
 import { SCALE_CATEGORIES } from '../../theory/scales';
-import type { Lang } from '../../i18n/strings';
 
 /** The practice screen's settings and where the run stands. */
-export interface State extends LevelTarget {
-  lang: Lang;
-  beats: number;
-  click: boolean;
-  silentPlay: boolean;
-  showNotes: boolean;
-  showNext: boolean;
-
+export interface State extends SavedSettings {
   running: boolean;
   timeLeft: number;
   beat: number;
@@ -93,3 +85,7 @@ export const S: State = {
   pairMode:     'pair',     // 'pair' | 'separate'
   funcMode:     'full',   // 'off' | 'basic' | 'full'
 };
+
+// What the reader chose last time goes over the defaults
+Object.assign(S, loadSettings());
+S.timeLeft = S.interval;

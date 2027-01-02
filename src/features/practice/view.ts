@@ -3,6 +3,7 @@ import type { Drawn } from '../../engine/items';
 import { poolCount } from '../../engine/pool';
 import type { ChordTone } from '../../theory/chords';
 import { noteName } from '../../theory/notes';
+import { scaleNotes } from '../../theory/scales';
 import { byId } from '../../ui/dom';
 import { fitLine, putText } from '../../ui/text';
 import { upcoming } from './history';
@@ -91,7 +92,7 @@ export function renderScale(): void {
     $scaleRoot.textContent  = noteName(c.root, S.notation);
     $scaleName.textContent  = nm(c.scale);
     $scaleNotes.textContent = S.showNotes
-      ? c.scale.intervals.map(i => noteName(c.root + i, S.notation)).join(' · ')
+      ? scaleNotes(c.scale, c.root, S.notation).join(' · ')
       : '';
   } else {
     $scaleRoot.textContent  = '';

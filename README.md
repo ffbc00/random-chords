@@ -30,6 +30,7 @@ npm run build    # 타입 검사 후 dist/ 에 빌드
 | `src/theory` | 코드, 음계, 조성, 음이름, 로마숫자 |
 | `src/engine` | 출제 풀, 뽑기, 표기, 레벨 |
 | `src/audio` | 메트로놈 클릭, iOS 소리 설정 |
+| `src/storage` | 설정 저장 |
 | `src/features/practice` | 연습 화면과 설정 패널 |
 | `src/ui` · `src/i18n` · `src/styles` | 공통 화면 도구, 번역, 스타일 |
 | `tests` | 이론과 뽑기 테스트 |

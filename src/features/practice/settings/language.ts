@@ -7,7 +7,9 @@ import {
   renderPoolCount, renderProgress, syncBackBtn,
 } from '../view';
 import { renderChordCategories, renderKeyTensions } from './chord-types';
-import { $doubleAccBtn, $showChordNotes, $showDegreesBtn, $showNextBtn, syncToneRows } from './display';
+import {
+  $doubleAccBtn, $showChordNotes, $showDegreesBtn, $showNextBtn, syncSymbolChips, syncToneRows,
+} from './display';
 import { renderKeyGroups, syncVoicing } from './key-groups';
 import { renderLevels } from './levels';
 import { $showNotesToggle, renderScaleCategories } from './scale-types';
@@ -39,6 +41,9 @@ export function applyI18n(): void {
   $clickBtn.textContent        = S.click          ? t('on') : t('off');
   $silentPlayBtn.textContent   = S.silentPlay     ? t('on') : t('off');
   $showNextBtn.classList.toggle('on', S.showNext);
+  $clickBtn.classList.toggle('on', S.click);
+  $silentPlayBtn.classList.toggle('on', S.silentPlay);
+  syncSymbolChips();
   all('#funcModeRow .chip')
     .forEach(b => b.classList.toggle('on', b.dataset.f === S.funcMode));
   $startBtn.textContent = S.running ? t('pause') : (S.current ? t('resume') : t('start'));

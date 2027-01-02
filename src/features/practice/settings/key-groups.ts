@@ -15,13 +15,16 @@ import { setNotation } from './roots';
 const $keyGroupGrid = byId('keyGroupGrid');
 const openGroups    = new Set<string>(['diatonic']);
 
+function syncKeyQuality(): void {
+  all('#keyQualSeg .seg-btn')
+    .forEach(b => b.classList.toggle('on', b.dataset.q === S.keyQuality));
+}
+
 all('#keyQualSeg .seg-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const q = btn.dataset.q as Quality;
     if (S.keyQuality === q) return;
     S.keyQuality = q;
-    all('#keyQualSeg .seg-btn')
-      .forEach(b => b.classList.toggle('on', b === btn));
     setNotation(keyUsesFlats(S.keyRoot, q) ? 'flat' : 'sharp');
     renderKeyGroups();
     renderKeyBadge();
@@ -98,6 +101,7 @@ function subRow(labelText: string, node: Node): HTMLElement {
 }
 
 export function renderKeyGroups(): void {
+  syncKeyQuality();
   $keyGroupGrid.innerHTML = '';
 
   KEY_GROUPS.forEach(g => {
