@@ -8,7 +8,7 @@ import { renderKeyGroups } from './key-groups';
 import { syncLevelChips } from './level-chips';
 
 // ── Chord symbols ─────────────────────────────
-function syncSymbolChips(): void {
+export function syncSymbolChips(): void {
   all('#symbolRow .chip')
     .forEach(b => b.classList.toggle('on', b.dataset.style === S.chordStyle));
 }

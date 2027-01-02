@@ -1,3 +1,5 @@
+import { noteName, spellTone, type Notation } from './notes';
+
 export interface Scale { id: string; name: string; ko: string; intervals: number[] }
 export interface ScaleCategory { id: string; name: string; ko: string; scales: Scale[] }
 
@@ -25,3 +27,15 @@ export const SCALE_CATEGORIES: ScaleCategory[] = [
   },
 ];
 export const ALL_SCALES = SCALE_CATEGORIES.flatMap(c => c.scales);
+
+// A seven-note scale uses each letter once, so F major has a B♭ whatever the
+// ♯/♭ setting says. The setting only names the root. Where that would take a
+// double accidental (D♯ major), the whole scale drops to plain note names, as
+// chords do.
+export function scaleNotes(scale: Scale, root: number, notation: Notation): string[] {
+  const rootName = noteName(root, notation);
+  const spelled  = scale.intervals.map((iv, i) => spellTone(rootName, root, String(i + 1), iv, false));
+  return spelled.every(n => n !== null)
+    ? spelled as string[]
+    : scale.intervals.map(iv => noteName(root + iv, notation));
+}

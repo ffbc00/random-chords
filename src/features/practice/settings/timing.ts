@@ -9,6 +9,7 @@ import { syncLevelChips } from './level-chips';
 const PRESETS = [2, 3, 4, 5, 6, 8, 10, 15, 20, 30];
 
 const $customSec = byId<HTMLInputElement>('customSec');
+if (!PRESETS.includes(S.interval)) $customSec.value = String(S.interval);
 const $intervalRow = byId('intervalRow');
 
 export function setInterval_(sec: number): void {
