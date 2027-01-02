@@ -2,14 +2,16 @@ export type Lang = 'en' | 'ko';
 
 export const I18N = {
   en: {
-    appTitle:'Chord Trainer', tabChords:'Chords', tabScales:'Scales',
+    appTitle:'Chord Trainer', home:'Home',
+    practiceType:'Chords by Type', practiceFunction:'Chords by Function', practiceScale:'Scales',
+    groupChords:'Chords', groupScales:'Scales',
+    continueLast:'Continue', startNow:'Start Now',
     level:'Level', levelHint:'Sets everything at once. Adjust freely afterwards.',
-    selectBy:'Chord Selection', byType:'By Chord Type', byFunction:'By Chord Function',
     skip:'Skip', back:'Back', start:'Start', pause:'Pause', resume:'Resume',
     showNext:'Preview Next', nextUp:'Next',
     ready:'Ready', paused:'Paused',
     nextChord:'Next chord in', nextScale:'Next scale in',
-    settings:'Settings', language:'Language',
+    options:'Options', appSettings:'App Settings', close:'Close', language:'Language',
     interval:'Interval', custom:'Custom:', set:'Set', secPlaceholder:'sec',
     notation:'Notation', sharps:'♯ Sharps', flats:'♭ Flats',
     rootNotes:'Root Notes', all:'All', none:'None',
@@ -30,6 +32,9 @@ export const I18N = {
     on:'On', off:'Off',
     display:'Display', asPair:'As Pair', separate:'Separate', scaleRow:'Scale',
     keyBadge: (note: string, q: string) => `Key: ${note} ${q === 'major' ? 'major' : 'minor'}`,
+    keyName: (note: string, q: string) => `${note} ${q}`,
+    countMsg: (n: number, isScale: boolean) => `${n} ${isScale ? 'scale' : 'chord'}${n !== 1 ? 's' : ''}`,
+    everySec: (s: number) => `every ${s}s`,
     poolMsg: (n: number, isScale: boolean) => {
       const u = isScale ? 'scale' : 'chord';
       return n === 0
@@ -38,14 +43,16 @@ export const I18N = {
     },
   },
   ko: {
-    appTitle:'코드 트레이너', tabChords:'코드', tabScales:'스케일',
+    appTitle:'코드 트레이너', home:'홈',
+    practiceType:'유형별 코드', practiceFunction:'기능별 코드', practiceScale:'스케일',
+    groupChords:'코드', groupScales:'스케일',
+    continueLast:'이어서 하기', startNow:'바로 시작',
     level:'레벨', levelHint:'한 번에 설정을 맞춥니다. 이후 자유롭게 바꾸세요.',
-    selectBy:'코드 선택 방식', byType:'코드 유형별', byFunction:'코드 기능별',
     skip:'건너뛰기', back:'이전', start:'시작', pause:'일시정지', resume:'계속',
     showNext:'다음 미리보기', nextUp:'다음',
     ready:'준비', paused:'멈춤',
     nextChord:'다음 코드까지', nextScale:'다음 스케일까지',
-    settings:'설정', language:'언어',
+    options:'옵션', appSettings:'앱 설정', close:'닫기', language:'언어',
     interval:'전환 간격', custom:'직접 입력:', set:'적용', secPlaceholder:'초',
     notation:'표기법', sharps:'♯ 샤프', flats:'♭ 플랫',
     rootNotes:'근음', all:'전체', none:'해제',
@@ -66,6 +73,9 @@ export const I18N = {
     on:'켬', off:'끔',
     display:'표시 방식', asPair:'묶어서', separate:'따로', scaleRow:'음계',
     keyBadge: (note: string, q: string) => `조성: ${note} ${q === 'major' ? '장조' : '단조'}`,
+    keyName: (note: string, q: string) => `${note} ${q === 'major' ? '장조' : '단조'}`,
+    countMsg: (n: number, isScale: boolean) => `${isScale ? '스케일' : '코드'} ${n}개`,
+    everySec: (s: number) => `${s}초마다`,
     poolMsg: (n: number, isScale: boolean) => {
       const u = isScale ? '스케일' : '코드';
       return n === 0

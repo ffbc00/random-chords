@@ -12,6 +12,7 @@ export interface SavedSettings extends LevelTarget {
   silentPlay: boolean;
   showNotes: boolean;
   showNext: boolean;
+  practiced: boolean;   // a practice has been started on this device
 }
 
 // How each setting is checked on the way back in. What is stored may come from
@@ -59,6 +60,7 @@ const CHECKS: { [K in Exclude<keyof SavedSettings, 'keySel'>]: Check<SavedSettin
   funcMode:       oneOf<SavedSettings['funcMode']>('off', 'basic', 'full'),
   showNotes:      bool,
   showNext:       bool,
+  practiced:      bool,
   showChordNotes: bool,
   showDegrees:    bool,
   activeRoots:    setOf([...Array(12).keys()]),

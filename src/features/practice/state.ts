@@ -71,6 +71,7 @@ export const S: State = {
   current:     null,   // === hist[idx], kept here so renderers can read one field
   next:        null,   // drawn ahead of hist so it can be previewed
   showNext:    false,
+  practiced:   false,
   tick:           0,
 
   // ── Key Practice ──

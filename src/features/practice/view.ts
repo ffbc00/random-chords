@@ -47,6 +47,12 @@ export function fitChord(): void {
   }
 }
 
+/** Fits every line that shrinks to its width, once there is a width. */
+export function fitScreen(): void {
+  fitChord(); fitPeek();
+  fitLine($chordFunc, 11); fitLine($chordNotes, 10); fitLine($chordDegrees, 10);
+}
+
 // A pair shows both halves, split by the same dash the chord line uses.
 export function renderTones(c: Drawn | null): void {
   const groups = c ? toneGroups(c, S) : [];

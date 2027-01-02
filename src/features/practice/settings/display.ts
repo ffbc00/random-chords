@@ -1,5 +1,6 @@
 import type { ChordStyle } from '../../../theory/symbols';
 import { all, byId } from '../../../ui/dom';
+import { renderHome } from '../home';
 import { t } from '../i18n';
 import { S } from '../state';
 import { renderFunc, renderItem, renderPeek, renderTones } from '../view';
@@ -20,6 +21,7 @@ all('#symbolRow .chip').forEach(btn => {
     syncSymbolChips();
     renderChordCategories();
     renderKeyGroups();
+    renderHome();
     if (S.current) renderItem();
     renderPeek();
   });

@@ -66,24 +66,29 @@ export function resetDisplay(): void {
   refreshPool();
 }
 
-$startBtn.addEventListener('click', () => {
-  if (S.running) {
-    stopTimer();
-    releaseAudio();
-    S.running = false;
-    $startBtn.textContent = t('resume');
-    renderProgress();
-  } else {
-    if (!S.pool.length) return;
-    S.running = true;
-    $startBtn.textContent = t('pause');
-    if (!S.current) {
-      S.timeLeft = S.interval;   // a fresh run starts from the top
-      advance();
-    }
-    startTimer();
+/** Runs on from where a pause left off, or from the top. */
+export function start(): void {
+  if (S.running || !S.pool.length) return;
+  S.running = true;
+  S.practiced = true;
+  $startBtn.textContent = t('pause');
+  if (!S.current) {
+    S.timeLeft = S.interval;   // a fresh run starts from the top
+    advance();
   }
-});
+  startTimer();
+}
+
+export function pause(): void {
+  if (!S.running) return;
+  stopTimer();
+  releaseAudio();
+  S.running = false;
+  $startBtn.textContent = t('resume');
+  renderProgress();
+}
+
+$startBtn.addEventListener('click', () => S.running ? pause() : start());
 
 $backBtn.addEventListener('click', goBack);
 
