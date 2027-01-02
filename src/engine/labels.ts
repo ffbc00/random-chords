@@ -20,8 +20,10 @@ function withTensions(base: string, typeId: string, x: { tensions?: Voiced['tens
 function typedChordText(c: ChordItem, s: LabelSettings): string {
   return withTensions(noteName(c.root, s.notation) + symFor(c.type.id, s.chordStyle), c.type.id, c);
 }
+const rootText = (x: Voiced, s: LabelSettings) => x.name ?? noteNameAcc(x.root, x.acc, s.notation);
+
 function voicedText(x: Voiced, s: LabelSettings): string {
-  return withTensions(noteNameAcc(x.root, x.acc, s.notation) + symFor(x.typeId, s.chordStyle), x.typeId, x);
+  return withTensions(rootText(x, s) + symFor(x.typeId, s.chordStyle), x.typeId, x);
 }
 
 /** The chord line for anything but a scale. */
@@ -46,8 +48,11 @@ export function romanText(c: Drawn, s: LabelSettings): string {
   return text.replaceAll(TEN_SLOT, () => fills[i++] || '');
 }
 
+// Even where a chord's tones drop to plain names, the root keeps the one the
+// chord is shown under: C♭7 never starts on B.
 function voicedTones(x: Voiced, s: LabelSettings): ChordTone[] {
-  return chordTones(x.typeId, x.root, noteNameAcc(x.root, x.acc, s.notation), x.tensions, s);
+  const tones = chordTones(x.typeId, x.root, rootText(x, s), x.tensions, s);
+  return x.name ? tones.map((n, i) => i ? n : { ...n, note: x.name! }) : tones;
 }
 
 /** The tones of what is on screen, one group per chord. */

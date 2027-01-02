@@ -24,6 +24,7 @@ function applyLevel(lv: (typeof LEVELS)[number], redraw: () => void): void {
   S.showChordNotes = v.notes;
   S.showDegrees    = v.degrees;
   S.keySel         = v.keySel;
+  S.progVoicing    = v.progVoicing;
 
   renderNoteGrid();
   syncIntervalChips();

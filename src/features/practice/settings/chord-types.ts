@@ -67,13 +67,18 @@ function tensionOptionRows(): DocumentFragment {
   return frag;
 }
 
-const $keyTensionRows = byId('keyTensionRows');
+const $keyTensionRows  = byId('keyTensionRows');
+const $progTensionRows = byId('progTensionRows');
 
 // The same chips as the Tensions category, on the same state, placed where the
 // voicing axis that uses them lives.
 export function renderKeyTensions(): void {
-  $keyTensionRows.innerHTML = '';
-  if (!S.voicing.has('ten')) return;
+  $keyTensionRows.innerHTML  = '';
+  $progTensionRows.innerHTML = '';
+  const home = S.mode === 'prog'
+    ? S.progVoicing === 'ten' && $progTensionRows
+    : S.voicing.has('ten') && $keyTensionRows;
+  if (!home) return;
 
   const changed = () => {
     renderKeyTensions();
@@ -107,8 +112,8 @@ export function renderKeyTensions(): void {
       });
       row.appendChild(chip);
     });
-    $keyTensionRows.appendChild(row);
+    home.appendChild(row);
   });
 
-  $keyTensionRows.appendChild(tensionOptionRows());
+  home.appendChild(tensionOptionRows());
 }

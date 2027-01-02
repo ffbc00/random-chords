@@ -18,6 +18,7 @@
 <div class="mode-tabs">
   <button class="mode-tab active" id="tabChords" data-i18n="tabChords">Chords</button>
   <button class="mode-tab"        id="tabScales" data-i18n="tabScales">Scales</button>
+  <button class="mode-tab"        id="tabProg"   data-i18n="tabProg">Progressions</button>
 </div>
 
 <!-- ── MAIN ── -->
@@ -39,6 +40,8 @@
     <div class="scale-name" id="scaleName">Ready</div>
     <div class="scale-notes" id="scaleNotes"></div>
   </div>
+
+  <div class="prog-chart" id="progChart"></div>
 
   <div class="timer-section">
     <div class="timer-row">
@@ -214,6 +217,32 @@
         <button class="chip on" data-f="full"  data-i18n="funcFull">Extended</button>
       </div>
     </div>
+  </div>
+
+  <!-- Progression (progression mode only) -->
+  <div id="progressionSection" style="display:none">
+    <div class="s-row"><span class="s-label" data-i18n="progression">Progression</span></div>
+    <div id="progList"></div>
+
+    <div class="s-row"><span class="s-label" data-i18n="startKey">Starting Key</span></div>
+    <div class="note-grid" id="progRootGrid"></div>
+
+    <div class="s-row"><span class="s-label" data-i18n="keyMove">Key Change</span></div>
+    <div class="chip-row" id="progMoveRow"></div>
+    <div class="s-row" id="progRoundsWrap">
+      <span class="s-label" data-i18n="rounds">Rounds per Key</span>
+      <div class="chip-row" id="progRoundsRow"></div>
+    </div>
+
+    <div class="s-row"><span class="s-label" data-i18n="voicing">Voicing</span></div>
+    <div class="chip-row" id="progVoicingRow"></div>
+    <div id="progTensionRows"></div>
+
+    <div class="s-row">
+      <span class="s-label" data-i18n="hideNames">Hide Chord Names</span>
+      <button class="chip" id="hideNamesBtn">Off</button>
+    </div>
+    <div class="level-hint" data-i18n="hideNamesHint">Only the numerals show while playing. Pause to check the chords.</div>
   </div>
 
   <!-- What to spell out under the chord (chord mode only) -->

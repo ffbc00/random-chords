@@ -67,6 +67,36 @@ body {
 }
 .mode-tab.active { color: var(--text); border-bottom-color: var(--accent); }
 
+/* Progression chart: four bars to a line, like a lead sheet */
+.prog-chart { display: none; }
+.prog-chart.visible {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 16px;
+}
+.chart-bar { display: flex; gap: 3px; min-width: 0; }
+.chart-chord {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 3px 6px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+  background: var(--surf);
+  text-align: center;
+}
+.chart-chord.now { border-color: var(--accent); background: var(--surf2); }
+.chart-name, .chart-roman { white-space: nowrap; overflow: hidden; }
+.chart-name  { height: 21px; line-height: 21px; font-size: 16px; font-weight: 600; }
+.chart-roman { height: 15px; line-height: 15px; font-size: 11px; color: var(--dim); }
+.chart-chord.now .chart-roman { color: var(--text); }
+.names-hidden .chart-name  { display: none; }
+.names-hidden .chart-roman { height: 36px; line-height: 36px; font-size: 15px; }
+.names-hidden .shared .chart-roman { font-size: 12px; }
+.chart-bar.shared .chart-name { font-size: 13px; letter-spacing: -0.3px; }
+
 /* Display wrappers */
 .chord-wrap, .scale-wrap {
   width: 100%;
@@ -571,6 +601,8 @@ body {
 
 /* Tension chips, one row per degree */
 #keyTensionRows:not(:empty) { margin-top: 10px; }
+#progTensionRows { margin-top: 8px; }
+#progTensionRows .ten-row + .ten-row,
 #keyTensionRows .ten-row + .ten-row { margin-top: 6px; }
 .ten-row {
   flex: 0 0 100%;

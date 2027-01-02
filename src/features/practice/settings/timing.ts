@@ -2,7 +2,7 @@ import { HAS_AUDIO_SESSION, applyAudioSession } from '../../../audio/click';
 import { all, byId } from '../../../ui/dom';
 import { t } from '../i18n';
 import { S } from '../state';
-import { restartBar, startTimer } from '../timer';
+import { restartBar, rewindBeat, startTimer } from '../timer';
 import { $barTrack, $beatDots, $timerLbl, buildBeats, renderProgress } from '../view';
 import { syncLevelChips } from './level-chips';
 
@@ -77,7 +77,7 @@ all('#timeModeSeg .seg-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     if (S.timeMode === btn.dataset.tm) return;
     S.timeMode = btn.dataset.tm as typeof S.timeMode;
-    S.beat     = -1;
+    rewindBeat();
     S.timeLeft = S.interval;
     applyTiming();
     if (S.running) startTimer();

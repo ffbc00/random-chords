@@ -45,7 +45,7 @@ function rollTensions(pool: Tension[][], ctx: DrawContext): Tension[] {
 // The pool says what an entry can be; resolving fixes what it is this time —
 // which reading to show and which tensions landed. The answer is a copy, so
 // the entry stays neutral and two draws of it never overwrite each other.
-function resolve(item: PoolItem, ctx: DrawContext): Drawn {
+export function resolve(item: PoolItem, ctx: DrawContext): Drawn {
   if (item.kind === 'scale') return { ...item, src: item, romanIdx: 0 };
   if (item.kind === 'chord') {
     return { ...item, src: item, romanIdx: 0, tensions: rollTensions(item.pool, ctx) };

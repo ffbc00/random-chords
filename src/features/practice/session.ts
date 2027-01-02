@@ -4,10 +4,10 @@ import { stepBack, stepForward } from './history';
 import { t } from './i18n';
 import { syncLevelChips } from './settings/level-chips';
 import { S } from './state';
-import { restartBar, setOnDue, startTimer, stopTimer } from './timer';
+import { restartBar, rewindBeat, setOnDue, startTimer, stopTimer } from './timer';
 import {
   $backBtn, $chordFunc, $current, $skipBtn, $startBtn,
-  fitChord, renderItem, renderPeek, renderPoolCount, renderProgress, renderScale, renderTones,
+  fitChord, renderChart, renderItem, renderPeek, renderPoolCount, renderProgress, renderScale, renderTones,
   syncBackBtn,
 } from './view';
 
@@ -29,13 +29,17 @@ function goBack(): void {
   syncBackBtn();
 }
 
+// Only a pool can run dry; a progression always has its chords
+const nothingToShow = () => S.mode !== 'prog' && !S.pool.length;
+
 export function refreshPool(): void {
   S.pool = buildPool(S);
+  if (S.mode === 'prog') S.next = null;   // laid out afresh from the settings as they are now
   renderPoolCount();
   syncLevelChips();
   renderPeek();
   // Auto-pause if pool empties while running
-  if (S.running && !S.pool.length) {
+  if (S.running && nothingToShow()) {
     stopTimer();
     S.running = false;
     $startBtn.textContent = t('start');
@@ -43,12 +47,19 @@ export function refreshPool(): void {
   }
 }
 
+// Hidden chord names come back while the run is paused, to check against
+function renderNames(): void {
+  if (S.mode !== 'prog' || !S.progHideNames) return;
+  renderItem();
+  renderPeek();
+}
+
 export function resetDisplay(): void {
   S.hist    = [];
   S.idx     = -1;
   S.current = null;
   S.next    = null;
-  S.beat    = -1;
+  rewindBeat();
   stopTimer();
   releaseAudio();
   S.running = false;
@@ -60,6 +71,7 @@ export function resetDisplay(): void {
   $chordFunc.textContent  = '';
   renderTones(null);
   renderScale();
+  renderChart();
   renderProgress();
   renderPeek();
   syncBackBtn();
@@ -73,8 +85,9 @@ $startBtn.addEventListener('click', () => {
     S.running = false;
     $startBtn.textContent = t('resume');
     renderProgress();
+    renderNames();
   } else {
-    if (!S.pool.length) return;
+    if (nothingToShow()) return;
     S.running = true;
     $startBtn.textContent = t('pause');
     if (!S.current) {
@@ -82,6 +95,7 @@ $startBtn.addEventListener('click', () => {
       advance();
     }
     startTimer();
+    renderNames();
   }
 });
 

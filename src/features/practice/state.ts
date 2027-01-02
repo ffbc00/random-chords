@@ -9,6 +9,7 @@ export interface State extends SavedSettings {
   running: boolean;
   timeLeft: number;
   beat: number;
+  fresh: boolean;
   schedBeat: number;
   nextTime: number;
   beatQ: { beat: number; time: number }[];
@@ -61,6 +62,7 @@ export const S: State = {
   click:       true,
   silentPlay:  true,   // iOS: sound through the silent switch (see applyAudioSession)
   beat:          -1,   // beat lit right now; -1 before the first one sounds
+  fresh:       true,   // the chord up has yet to hear its first beat
   schedBeat:      0,   // next beat index the scheduler will place
   nextTime:       0,   // audio-clock time of that beat
   beatQ:         [],   // beats scheduled for sound, not yet reached on screen
@@ -72,6 +74,14 @@ export const S: State = {
   next:        null,   // drawn ahead of hist so it can be previewed
   showNext:    false,
   tick:           0,
+
+  // ── Progressions ──
+  progId:       '251',
+  progRoot:         0,
+  progMove:   'fourths',   // where the key goes after progRounds
+  progRounds:       1,
+  progVoicing:  'sev',     // 'tri' | 'sev' | 'ten'
+  progHideNames: false,    // numerals only while playing
 
   // ── Key Practice ──
   chordMode:    'random',   // 'random' | 'key'
