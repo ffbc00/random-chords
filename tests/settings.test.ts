@@ -5,7 +5,7 @@ import { settings } from './helpers';
 const full = (): SavedSettings => ({
   ...settings({ activeRoots: new Set([0, 5]), voicing: new Set(['sev', 'ten']) }),
   lang: 'ko', timeMode: 'metro', interval: 7.5, bpm: 132, beats: 3, click: false, silentPlay: true,
-  tensionProb: 75, showChordNotes: true, showDegrees: false, showNotes: true, showNext: true,
+  tensionProb: 75, showChordNotes: true, showDegrees: false, showNotes: true, showNext: true, practiced: true,
 });
 
 test('settings come back as they were saved', () => {

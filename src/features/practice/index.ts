@@ -1,20 +1,16 @@
 import { saveSettings } from '../../storage/settings';
-import { fitLine } from '../../ui/text';
+import { startScreens } from './screens';
 import { refreshPool } from './session';
 import { applyI18n } from './settings/language';
 import { applyVisibility } from './settings/modes';
-import './settings/panel';
 import { setNotation } from './settings/roots';
 import { applyTiming, setBpm } from './settings/timing';
 import { S } from './state';
-import { $chordDegrees, $chordFunc, $chordNotes, fitChord, fitPeek } from './view';
+import { fitScreen } from './view';
 
-/** Brings the practice screen up. */
+/** Brings the app up. */
 export function startPractice(): void {
-  window.addEventListener('resize', () => {
-    fitChord(); fitPeek();
-    fitLine($chordFunc, 11); fitLine($chordNotes, 10); fitLine($chordDegrees, 10);
-  });
+  window.addEventListener('resize', fitScreen);
 
   setNotation(S.notation);   // draws both note grids
   setBpm(S.bpm);
@@ -22,6 +18,7 @@ export function startPractice(): void {
   applyVisibility();
   refreshPool();
   applyI18n();   // renders chord/scale/key groups and all localized text
+  startScreens();
 
   // Every setting is changed by a click or a slider, so looking here, after the
   // control has done its work, catches them all. Nothing is written unless

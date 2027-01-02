@@ -8,17 +8,39 @@
 </head>
 <body>
 
-<!-- ── HEADER ── -->
-<header class="header">
-  <div class="header-title" data-i18n="appTitle">Chord Trainer</div>
-  <button class="btn btn-icon" id="settingsBtn" aria-label="Settings">⚙</button>
-</header>
-
-<!-- ── MODE TABS ── -->
-<div class="mode-tabs">
-  <button class="mode-tab active" id="tabChords" data-i18n="tabChords">Chords</button>
-  <button class="mode-tab"        id="tabScales" data-i18n="tabScales">Scales</button>
+<!-- ── HOME ── -->
+<div class="screen" id="homeScreen">
+  <header class="header">
+    <h1 class="header-title" data-i18n="appTitle">Chord Trainer</h1>
+    <button class="btn btn-icon" id="appSettingsBtn" data-i18n-label="appSettings">⚙</button>
+  </header>
+  <div class="home">
+    <button class="continue" id="continueBtn">
+      <span class="continue-text">
+        <span id="continueLabel"></span>
+        <span class="continue-name" id="continueName"></span>
+        <span id="continueInfo"></span>
+      </span>
+      <span class="continue-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>
+    </button>
+    <div id="practiceCards"></div>
+  </div>
 </div>
+
+<!-- ── PRACTICE ── -->
+<div class="screen" id="practiceScreen" hidden>
+<header class="header header-practice">
+  <button class="btn btn-icon" id="homeBtn" data-i18n-label="home">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>
+  </button>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+    <span id="practiceTitle"></span>
+    <svg class="icon menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <button class="btn btn-icon" id="optionsBtn" data-i18n-label="options">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>
+  </button>
+</header>
 
 <!-- ── MAIN ── -->
 <main class="main">
@@ -59,31 +81,29 @@
 
   <div class="pool-badge" id="poolBadge"></div>
 </main>
+</div>
 
 <!-- ── OVERLAY ── -->
 <div class="overlay" id="overlay"></div>
 
+<!-- ── PRACTICE MENU ── -->
+<nav class="menu" id="menu" hidden></nav>
+
 <!-- ── SETTINGS PANEL ── -->
+<!-- One sheet, two contents: the options of the practice on screen, and the
+     settings of the whole app -->
 <div class="panel" id="panel">
   <div class="panel-handle"></div>
   <div class="panel-header">
-    <div class="panel-title" data-i18n="settings">Settings</div>
-    <button class="btn btn-icon" id="closeBtn">✕</button>
+    <div class="panel-title" id="panelTitle"></div>
+    <button class="btn btn-icon" id="closeBtn" data-i18n-label="close">✕</button>
   </div>
 
+  <div id="practiceOptions">
   <!-- Level presets -->
   <div class="s-row"><span class="s-label" data-i18n="level">Level</span></div>
   <div class="chip-row" id="levelRow"></div>
   <div class="level-hint" data-i18n="levelHint">Sets everything at once. Adjust freely afterwards.</div>
-
-  <!-- Language -->
-  <div class="s-row">
-    <span class="s-label" data-i18n="language">Language</span>
-    <div class="chip-row" id="langRow">
-      <button class="chip on" data-lang="en">English</button>
-      <button class="chip"    data-lang="ko">한국어</button>
-    </div>
-  </div>
 
   <!-- What moves the practice on: a stopwatch or a bar of music -->
   <div class="s-row"><span class="s-label" data-i18n="timing">Timing</span></div>
@@ -123,37 +143,12 @@
       <span class="s-label" data-i18n="clickSound">Click</span>
       <button class="chip on" id="clickBtn">On</button>
     </div>
-    <div class="s-row" id="silentPlayRow" style="display:none">
-      <span class="s-label" data-i18n="silentPlay">Play in Silent Mode</span>
-      <button class="chip on" id="silentPlayBtn">On</button>
-    </div>
-    <div class="level-hint" id="silentPlayHint" data-i18n="silentPlayHint" style="display:none">On: heard with the ring switch muted, but other music pauses. Off: mixes with other music.</div>
   </div>
 
   <!-- Peek at the item that comes next -->
   <div class="s-row">
     <span class="s-label" data-i18n="showNext">Preview Next</span>
     <button class="chip" id="showNextBtn">Off</button>
-  </div>
-
-  <!-- How chords are chosen (chord mode only) -->
-  <div id="practiceModeSection">
-    <div class="s-row"><span class="s-label" data-i18n="selectBy">Chord Selection</span></div>
-    <div class="seg" id="chordModeSeg">
-      <button class="seg-btn on" data-m="random" data-i18n="byType">By Chord Type</button>
-      <button class="seg-btn"    data-m="key"    data-i18n="byFunction">By Chord Function</button>
-    </div>
-  </div>
-
-  <!-- How chord qualities are written (chord mode only) -->
-  <div id="symbolSection">
-    <div class="s-row">
-      <span class="s-label" data-i18n="chordSymbols">Chord Symbols</span>
-      <div class="chip-row" id="symbolRow">
-        <button class="chip on" data-style="std"  data-i18n="symStd">Standard</button>
-        <button class="chip"    data-style="jazz" data-i18n="symJazz">Jazz</button>
-      </div>
-    </div>
   </div>
 
   <!-- Notation (hidden when chords follow a key — the key decides the spelling) -->
@@ -243,6 +238,36 @@
   </div>
 
   <div class="panel-pool" id="panelPool"></div>
+  </div>
+
+  <div id="appSettings" hidden>
+  <!-- Language -->
+  <div class="s-row">
+    <span class="s-label" data-i18n="language">Language</span>
+    <div class="chip-row" id="langRow">
+      <button class="chip on" data-lang="en">English</button>
+      <button class="chip"    data-lang="ko">한국어</button>
+    </div>
+  </div>
+
+  <!-- How chord qualities are written everywhere -->
+  <div id="symbolSection">
+    <div class="s-row">
+      <span class="s-label" data-i18n="chordSymbols">Chord Symbols</span>
+      <div class="chip-row" id="symbolRow">
+        <button class="chip on" data-style="std"  data-i18n="symStd">Standard</button>
+        <button class="chip"    data-style="jazz" data-i18n="symJazz">Jazz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- iOS Safari only -->
+  <div class="s-row" id="silentPlayRow" style="display:none">
+    <span class="s-label" data-i18n="silentPlay">Play in Silent Mode</span>
+    <button class="chip on" id="silentPlayBtn">On</button>
+  </div>
+  <div class="level-hint" id="silentPlayHint" data-i18n="silentPlayHint" style="display:none">On: heard with the ring switch muted, but other music pauses. Off: mixes with other music.</div>
+  </div>
 </div>
 
 <script type="module" src="/src/main.ts"></script>

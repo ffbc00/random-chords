@@ -1,6 +1,8 @@
 import type { Lang, TextKey } from '../../../i18n/strings';
 import { all, byId } from '../../../ui/dom';
+import { renderHome } from '../home';
 import { t } from '../i18n';
+import { syncPracticeTitle } from '../menu';
 import { S } from '../state';
 import {
   $current, $scaleName, $startBtn, fitChord, renderItem, renderKeyBadge, renderPeek,
@@ -12,6 +14,7 @@ import {
 } from './display';
 import { renderKeyGroups, syncVoicing } from './key-groups';
 import { renderLevels } from './levels';
+import { syncPanelTitle } from './panel';
 import { $showNotesToggle, renderScaleCategories } from './scale-types';
 import { $clickBtn, $silentPlayBtn, applyTiming, renderBeatChips } from './timing';
 
@@ -28,6 +31,12 @@ export function applyI18n(): void {
   all('[data-i18n]').forEach(el => {
     el.textContent = t(el.dataset.i18n as TextKey);
   });
+  all('[data-i18n-label]').forEach(el => {
+    el.setAttribute('aria-label', t(el.dataset.i18nLabel as TextKey));
+  });
+  syncPracticeTitle();
+  syncPanelTitle();
+  renderHome();
   byId<HTMLInputElement>('customSec').placeholder = t('secPlaceholder');
   all('#langRow .chip')
     .forEach(b => b.classList.toggle('on', b.dataset.lang === S.lang));
