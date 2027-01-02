@@ -8,9 +8,10 @@ import type { KeyChordItem, PairItem, PoolItem, Voiced } from './items';
 
 export type KeySelection = Record<Quality, Record<KeyGroupId, Set<string>>>;
 
-/** Everything that decides what can come up. */
+/** Everything that decides what can come up. A progression is laid out by
+ *  engine/progression instead; its mode has no pool. */
 export interface PoolSettings {
-  mode: 'chord' | 'scale';
+  mode: 'chord' | 'scale' | 'prog';
   chordMode: 'random' | 'key';
   activeRoots: Set<number>;
   activeTypes: Set<string>;
@@ -177,6 +178,7 @@ export function buildKeyPool(s: PoolSettings): PoolItem[] {
 }
 
 export function buildPool(s: PoolSettings): PoolItem[] {
+  if (s.mode === 'prog') return [];
   const m = activeMode(s);
   if (m === 'key') {
     return buildKeyPool(s);

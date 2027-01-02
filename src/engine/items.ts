@@ -1,6 +1,7 @@
 import type { ChordType, Tension } from '../theory/chords';
 import type { Notation } from '../theory/notes';
 import type { Scale } from '../theory/scales';
+import type { Place } from './progression';
 
 /** How a chord reads in the key: with its tensions, and without. */
 export interface RomanReading { full: string; basic: string }
@@ -12,6 +13,7 @@ export interface Voiced {
   pool: Tension[][];
   tensions?: Tension[];   // what landed, once drawn
   acc?: Notation | null;
+  name?: string;          // the root's name, when its place in the key fixes it
 }
 
 export interface ChordItem {
@@ -19,7 +21,11 @@ export interface ChordItem {
   root: number; type: ChordType;
   pool: Tension[][]; tensions?: Tension[];
 }
-export interface KeyChordItem extends Voiced { kind: 'keychord'; uid: string; romans: RomanReading[] }
+export interface KeyChordItem extends Voiced {
+  kind: 'keychord'; uid: string;
+  romans: RomanReading[];
+  at?: Place;             // set when it belongs to a progression
+}
 export interface PairItem { kind: 'pair'; uid: string; a: Voiced; b: Voiced; romans: RomanReading[] }
 export interface ScaleItem { kind: 'scale'; uid: string; root: number; scale: Scale }
 

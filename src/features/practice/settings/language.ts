@@ -3,7 +3,7 @@ import { all, byId } from '../../../ui/dom';
 import { t } from '../i18n';
 import { S } from '../state';
 import {
-  $current, $scaleName, $startBtn, fitChord, renderItem, renderKeyBadge, renderPeek,
+  $current, $scaleName, $startBtn, fitChord, renderChart, renderItem, renderKeyBadge, renderPeek,
   renderPoolCount, renderProgress, syncBackBtn,
 } from '../view';
 import { renderChordCategories, renderKeyTensions } from './chord-types';
@@ -12,6 +12,7 @@ import {
 } from './display';
 import { renderKeyGroups, syncVoicing } from './key-groups';
 import { renderLevels } from './levels';
+import { renderProgressionSettings } from './progressions';
 import { $showNotesToggle, renderScaleCategories } from './scale-types';
 import { $clickBtn, $silentPlayBtn, applyTiming, renderBeatChips } from './timing';
 
@@ -59,6 +60,7 @@ export function applyI18n(): void {
   renderKeyGroups();
   syncVoicing();
   renderKeyTensions();
+  renderProgressionSettings();
   renderKeyBadge();
   renderProgress();
   renderPoolCount();
@@ -66,7 +68,7 @@ export function applyI18n(): void {
   syncBackBtn();
   if (S.current) renderItem();
   else if (S.mode === 'scale') $scaleName.textContent = t('ready');
-  else { $current.textContent = t('ready'); fitChord(); }
+  else { renderChart(); $current.textContent = t('ready'); fitChord(); }
 }
 
 all('#langRow .chip').forEach(btn => {

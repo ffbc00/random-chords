@@ -3,6 +3,7 @@ import { KEY_GROUPS, KEY_TABLES, type KeyGroupId, type Voicing } from '../theory
 import { SCALE_CATEGORIES } from '../theory/scales';
 import type { LabelSettings } from './labels';
 import type { KeySelection, PoolSettings } from './pool';
+import type { ProgressionSettings, ProgressionVoicing } from './progression';
 
 interface Level {
   id: string; name: string; ko: string;
@@ -18,7 +19,7 @@ interface Level {
 }
 
 /** The settings a level reads and writes. */
-export interface LevelTarget extends PoolSettings, LabelSettings {
+export interface LevelTarget extends PoolSettings, LabelSettings, ProgressionSettings {
   timeMode: 'sec' | 'metro';
   interval: number;
   bpm: number;
@@ -64,6 +65,8 @@ const sameSet = <T>(a: Set<T>, b: Set<T>) => a.size === b.size && [...a].every(x
 // A level spelled out as concrete values. Both applying and matching read it,
 // so the two can never drift apart.
 export function levelValues(lv: Level) {
+  const progVoicing: ProgressionVoicing =
+    lv.voicing.includes('ten') ? 'ten' : lv.voicing.includes('sev') ? 'sev' : 'tri';
   const every12 = [...Array(12).keys()];
   const keySel  = { major: {}, minor: {} } as KeySelection;
   // Both qualities get the same groups, so switching major/minor stays on level
@@ -90,6 +93,7 @@ export function levelValues(lv: Level) {
     notes:    lv.notes,
     degrees:  lv.degrees,
     keySel,
+    progVoicing,
   };
 }
 
@@ -103,6 +107,7 @@ export function levelMatches(lv: Level, s: LevelTarget): boolean {
   if (s.timeMode === 'metro' && s.bpm      !== v.bpm)      return false;
   if (s.funcMode !== v.funcMode) return false;
   if (s.showChordNotes !== v.notes || s.showDegrees !== v.degrees) return false;
+  if (s.mode === 'prog' && s.progVoicing !== v.progVoicing) return false;
   if (!sameSet(s.activeRoots, v.roots)) return false;
   if (!sameSet(s.activeTypes, v.types)) return false;
   if (!sameSet(s.activeTensions, v.tensions)) return false;

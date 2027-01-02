@@ -1,5 +1,6 @@
 import { ALL_TENSIONS, ALL_TYPES } from '../theory/chords';
 import { KEY_GROUPS, KEY_TABLES, MINOR_FLAVORS, type Quality, type Voicing } from '../theory/keys';
+import { ALL_PROGRESSIONS } from '../theory/progressions';
 import { ALL_SCALES } from '../theory/scales';
 import type { Lang } from '../i18n/strings';
 import type { LevelTarget } from '../engine/levels';
@@ -12,6 +13,7 @@ export interface SavedSettings extends LevelTarget {
   silentPlay: boolean;
   showNotes: boolean;
   showNext: boolean;
+  progHideNames: boolean;
 }
 
 // How each setting is checked on the way back in. What is stored may come from
@@ -45,7 +47,7 @@ const voicing: Check<Set<Voicing>> = v => {
 
 const CHECKS: { [K in Exclude<keyof SavedSettings, 'keySel'>]: Check<SavedSettings[K]> } = {
   lang:           oneOf<Lang>('en', 'ko'),
-  mode:           oneOf<SavedSettings['mode']>('chord', 'scale'),
+  mode:           oneOf<SavedSettings['mode']>('chord', 'scale', 'prog'),
   chordMode:      oneOf<SavedSettings['chordMode']>('random', 'key'),
   timeMode:       oneOf<SavedSettings['timeMode']>('sec', 'metro'),
   interval:       between(1, 300),
@@ -72,6 +74,12 @@ const CHECKS: { [K in Exclude<keyof SavedSettings, 'keySel'>]: Check<SavedSettin
   minorFlavors:   setOf(MINOR_FLAVORS.map(f => f.id), 1),
   voicing,
   pairMode:       oneOf<SavedSettings['pairMode']>('pair', 'separate'),
+  progId:         oneOf(...ALL_PROGRESSIONS.map(p => p.id)),
+  progRoot:       wholeBetween(0, 11),
+  progMove:       oneOf<SavedSettings['progMove']>('same', 'fourths', 'semitone', 'random'),
+  progRounds:     oneOf(1, 2, 4),
+  progVoicing:    oneOf<SavedSettings['progVoicing']>('tri', 'sev', 'ten'),
+  progHideNames:  bool,
 };
 
 const QUALITIES: Quality[] = ['major', 'minor'];

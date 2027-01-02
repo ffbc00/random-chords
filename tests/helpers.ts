@@ -1,12 +1,13 @@
 import { chordText, romanText, toneGroups, type LabelSettings } from '../src/engine/labels';
 import type { Drawn, PoolItem, Voiced } from '../src/engine/items';
 import { buildPool, outcomesOf, type KeySelection, type PoolSettings } from '../src/engine/pool';
+import type { ProgressionSettings } from '../src/engine/progression';
 import { ALL_TENSIONS, ALL_TYPES } from '../src/theory/chords';
 import { KEY_GROUPS, KEY_TABLES, keyUsesFlats, type Flavor, type Quality, type Voicing } from '../src/theory/keys';
 import { noteName } from '../src/theory/notes';
 import { ALL_SCALES } from '../src/theory/scales';
 
-export type Settings = PoolSettings & LabelSettings;
+export type Settings = PoolSettings & LabelSettings & ProgressionSettings;
 
 const every12 = () => new Set([...Array(12).keys()]);
 
@@ -28,6 +29,7 @@ export function settings(over: Partial<Settings> = {}): Settings {
     keyRoot: 0, keyQuality: 'major', minorFlavors: new Set(['harmonic']),
     keySel: allFunctions(), voicing: new Set(['sev']), pairMode: 'pair',
     notation: 'sharp', chordStyle: 'std', doubleAcc: false, funcMode: 'full',
+    progId: '251', progRoot: 0, progMove: 'fourths', progRounds: 1, progVoicing: 'sev',
     ...over,
   };
 }

@@ -1,5 +1,6 @@
 import { TensionBag, draw } from '../../engine/draw';
 import type { Drawn } from '../../engine/items';
+import { nextInProgression } from '../../engine/progression';
 import { S } from './state';
 
 // How many steps back the Back button reaches; the history holds one more
@@ -15,10 +16,15 @@ const bag = new TensionBag();
 // The pre-drawn item sits past the end of the history, so it avoids the newest
 // entry — the one it will follow — rather than whatever is on screen now.
 function ensureNext(): void {
+  const ctx = { bag, tensionProb: S.tensionProb, rng: Math.random };
+  const last = S.hist[S.hist.length - 1];
+  if (S.mode === 'prog') {
+    S.next ??= nextInProgression(last, S, ctx);
+    return;
+  }
   if (!S.pool.length) { S.next = null; return; }
   if (!S.next || !S.pool.includes(S.next.src)) {
-    const last = S.hist[S.hist.length - 1];
-    S.next = draw(S.pool, last?.uid, { bag, tensionProb: S.tensionProb, rng: Math.random });
+    S.next = draw(S.pool, last?.uid, ctx);
   }
 }
 

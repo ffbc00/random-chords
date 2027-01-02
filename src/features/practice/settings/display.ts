@@ -2,7 +2,7 @@ import type { ChordStyle } from '../../../theory/symbols';
 import { all, byId } from '../../../ui/dom';
 import { t } from '../i18n';
 import { S } from '../state';
-import { renderFunc, renderItem, renderPeek, renderTones } from '../view';
+import { renderChart, renderFunc, renderItem, renderPeek, renderTones } from '../view';
 import { renderChordCategories } from './chord-types';
 import { renderKeyGroups } from './key-groups';
 import { syncLevelChips } from './level-chips';
@@ -21,6 +21,7 @@ all('#symbolRow .chip').forEach(btn => {
     renderChordCategories();
     renderKeyGroups();
     if (S.current) renderItem();
+    else renderChart();
     renderPeek();
   });
 });

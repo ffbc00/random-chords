@@ -9,12 +9,20 @@ function at(level: (typeof LEVELS)[number]): LevelTarget {
     interval: v.interval, bpm: v.bpm, tensionProb: v.tensionProb, maxTensions: v.maxTensions,
     activeRoots: v.roots, activeTypes: v.types, activeTensions: v.tensions, activeScales: v.scales,
     voicing: v.voicing, funcMode: v.funcMode, keySel: v.keySel,
+    progVoicing: v.progVoicing,
     showChordNotes: v.notes, showDegrees: v.degrees,
   };
 }
 
 test('each level matches its own settings and no other', () => {
   for (const a of LEVELS) for (const b of LEVELS) expect(levelMatches(b, at(a))).toBe(a === b);
+});
+
+test('the voicing of a progression counts only while one is being practised', () => {
+  const [lv] = LEVELS;
+  const other = { ...at(lv), progVoicing: 'ten' as const };
+  expect(levelMatches(lv, other)).toBe(true);
+  expect(levelMatches(lv, { ...other, mode: 'prog' })).toBe(false);
 });
 
 test('a level is judged on the pace of the timing mode in use', () => {

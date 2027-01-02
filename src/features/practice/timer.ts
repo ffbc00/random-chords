@@ -1,4 +1,5 @@
 import { audio, playClick, releaseAudio } from '../../audio/click';
+import { beatsOf } from '../../engine/progression';
 import { S } from './state';
 import { renderBeats, renderProgress } from './view';
 
@@ -14,6 +15,19 @@ let clock: AudioContext | null = null;
 // does not need to know what it is moving along.
 let onDue: () => void = () => {};
 export function setOnDue(fn: () => void): void { onDue = fn; }
+
+// The beats the chord on screen starts on and gives way at: a whole bar, but
+// for the two chords of a progression that share one.
+function span() {
+  const c = S.current;
+  return beatsOf(c?.kind === 'keychord' && c.at ? c.at.half : 0, S.beats);
+}
+
+// Puts the chord on screen back to where it starts, with none of it heard yet
+export function rewindBeat(): void {
+  S.beat  = span().start - 1;
+  S.fresh = true;
+}
 
 const secPerBeat = () => 60 / S.bpm;
 
@@ -63,7 +77,8 @@ function schedule(): void {
 
 // The screen lags the scheduler by design: a beat lights when its click is
 // actually heard, not when it was queued. A downbeat brings the next chord,
-// except the very first one — that bar belongs to the chord already up.
+// except the very first one — that bar belongs to the chord already up. Two
+// chords sharing a bar change over in its middle as well.
 // Last check on the audio clock: if it has stood still for half a second while
 // the metronome is meant to be running, something stopped the context under
 // us, and it is asked to run again.
@@ -77,9 +92,10 @@ function followBeats(): void {
 
   while (S.beatQ.length && S.beatQ[0].time <= now) {
     const q = S.beatQ.shift()!;
-    const first = S.beat < 0;
+    const first = S.fresh;
+    S.fresh = false;
     S.beat = q.beat;
-    if (q.beat === 0 && !first) onDue();
+    if (q.beat === span().end && !first) onDue();
     renderBeats();
   }
   S.raf = requestAnimationFrame(followBeats);
@@ -96,7 +112,7 @@ export function stopTimer(): void {
 // A fresh bar for a chord that did not arrive on its own — Skip, Back, or a
 // change of tempo or metre.
 export function restartBar(): void {
-  S.beat = -1;
+  rewindBeat();
   if (S.timeMode === 'metro' && S.running) startTimer();
   else renderProgress();
 }
